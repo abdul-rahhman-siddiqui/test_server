@@ -5,7 +5,7 @@ import cors from 'cors';
 import { spawn } from 'child_process';
 
 const app = express();
-const port = process.env.PORT || 3001;
+const port = parseInt(process.env.PORT || '3001', 10) || 3001;
 
 // Middleware
 app.use(cors());
@@ -285,9 +285,8 @@ app.post('/mcp', async (req, res) => {
 app.listen(port, '0.0.0.0', () => {
   console.log(`🚀 HTTP MCP Server running on port ${port}`);
   console.log(`📋 Available tools: ${Object.keys(TOOLS).join(', ')}`);
-  console.log(`🔗 Health check: http://localhost:${port}/health`);
-  console.log(`🔗 MCP endpoint: http://localhost:${port}/mcp`);
-  console.log(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`🔗 Health check: http://0.0.0.0:${port}/health`);
+  console.log(`🔗 MCP endpoint: http://0.0.0.0:${port}/mcp`);
 });
 
 // Error handling

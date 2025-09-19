@@ -1,15 +1,14 @@
 {
   "name": "http-mcp-server",
   "version": "1.0.0",
-  "description": "Simple HTTP-based MCP Server for Railway deployment",
+  "description": "Simple HTTP-based MCP Server",
   "main": "dist/server.js",
   "type": "module",
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "start": "node dist/server.js",
-    "prebuild": "npm ci",
-    "postbuild": "echo 'Build completed successfully'"
+    "start": "npm run build && node dist/server.js",
+    "postinstall": "npm run build"
   },
   "dependencies": {
     "express": "^4.18.2",
@@ -21,22 +20,5 @@
     "@types/cors": "^2.8.17",
     "@types/node": "^20.0.0",
     "typescript": "^5.0.0"
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "keywords": [
-    "mcp",
-    "model-context-protocol",
-    "http-server",
-    "railway",
-    "docker",
-    "security-testing"
-  ],
-  "author": "PerfAI Team",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/perfai/http-mcp-server.git"
   }
 }
